@@ -11,6 +11,7 @@ class AuthFilter : Filter {
     private val whitelist = listOf(
         "/login.html",
         "/api/totp/verify",
+        "/api/totp/setup",  // 로그인 전 초기 QR 설정에도 접근 가능해야 한다
         "/h2-console",
         "/favicon.ico",
     )

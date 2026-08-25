@@ -47,9 +47,13 @@ class TotpControllerTest {
     }
 
     @Test
-    fun `GET setup - 미인증 요청은 401을 반환한다`() {
+    fun `GET setup - 미인증 요청도 200을 반환한다 (로그인 전 초기 설정 허용)`() {
+        whenever(getTotpSetupUseCase.getSetup()).thenReturn(
+            TotpSetupResult(qrDataUri = "data:image/png;base64,AAAA", secret = "TESTSECRET")
+        )
+
         mockMvc.get("/api/totp/setup").andExpect {
-            status { isUnauthorized() }
+            status { isOk() }
         }
     }
 
