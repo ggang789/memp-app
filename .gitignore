@@ -18,3 +18,6 @@ build/
 
 # Logs
 *.log
+
+# TOTP secret (민감 정보 — 절대 커밋하지 않는다)
+totp.secret
