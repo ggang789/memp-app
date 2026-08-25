@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/guard-tests.sh"
+          },
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/guard-architecture.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
