@@ -1,0 +1,19 @@
+/* ── Reset & Variables ── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #f8f9fa; --surface: #fff; --border: #e0e0e0;
+  --text: #202124; --sub: #5f6368; --accent: #fbbc04;
+  --radius: 8px;
+}
+body { font-family: 'Google Sans', Roboto, sans-serif; background: var(--bg); color: var(--text); }
+
+/* ── Logo ── */
+.logo { display: flex; align-items: center; gap: 8px; font-weight: 500; color: var(--sub); }
+.logo svg { fill: var(--accent); }
+
+/* ── Secret box (index 보안 모달 + login QR 섹션 공통) ── */
+.secret-box {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 6px;
+  padding: 8px 14px; font-family: monospace; font-size: 13px;
+  letter-spacing: 2px; user-select: all; word-break: break-all; text-align: center;
+}
