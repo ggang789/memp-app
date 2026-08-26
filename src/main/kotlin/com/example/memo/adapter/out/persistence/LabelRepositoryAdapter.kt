@@ -124,7 +124,10 @@ class LabelRepositoryAdapter(
      * 없는 ID면 Spring Data JPA가 EmptyResultDataAccessException을 던지지만,
      * 서비스 레이어에서 먼저 존재 여부를 확인하므로 일반적으로 안전하다.
      */
-    override fun delete(id: Long) = jpaRepository.deleteById(id)
+    override fun delete(id: Long) {
+        jpaRepository.deleteMemoLabelsByLabelId(id)
+        jpaRepository.deleteById(id)
+    }
 
     /**
      * LabelJpaEntity를 Label 도메인 객체로 변환하는 확장 함수.

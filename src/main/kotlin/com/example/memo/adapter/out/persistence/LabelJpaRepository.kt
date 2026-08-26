@@ -2,6 +2,9 @@ package com.example.memo.adapter.out.persistence
 
 import com.example.memo.adapter.out.persistence.entity.LabelJpaEntity
 import org.springframework.data.jpa.repository.JpaRepository
+import org.springframework.data.jpa.repository.Modifying
+import org.springframework.data.jpa.repository.Query
+import org.springframework.data.repository.query.Param
 
 /**
  * 라벨 JPA 레포지토리 — Spring Data JPA가 자동으로 구현체를 생성한다.
@@ -59,4 +62,12 @@ interface LabelJpaRepository : JpaRepository<LabelJpaEntity, Long> {
      *     - 좋은 방법: findByIdIn()으로 한 번에 조회 → 1개의 SELECT 쿼리
      */
     fun findByIdIn(ids: Set<Long>): List<LabelJpaEntity>
+
+    /**
+     * memo_labels 중간 테이블에서 특정 라벨을 참조하는 행을 모두 삭제한다.
+     * 라벨 삭제 전 FK 제약 위반을 막기 위해 LabelRepositoryAdapter.delete()에서 먼저 호출한다.
+     */
+    @Modifying(clearAutomatically = true)
+    @Query("DELETE FROM memo_labels WHERE label_id = :labelId", nativeQuery = true)
+    fun deleteMemoLabelsByLabelId(@Param("labelId") labelId: Long)
 }
